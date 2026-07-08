@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Register your interest | Cit-E Cycling</title>
+    <meta name="description" content="Register your interest for future Cit-E Cycling events." />
+
+    <!-- Performance: preconnect to font hosts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts: Poppins + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Shared site styles (navbar, footer, buttons) -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ── global reset / base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1a2634;
+        }
+
+        /* ── main container ── */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 1.5rem 3rem;
+            width: 100%;
+        }
+
+        /* ── new-design card ── */
+        .form-card {
+            background: #ffffff;
+            padding: 2rem 2.2rem 2.2rem;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
+            transition: 0.25s ease;
+            margin: 0 auto;
+        }
+
+        .form-card .card-header-custom {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-card .card-header-custom .icon {
+            font-size: 1.8rem;
+        }
+
+        .form-card .sub-text {
+            color: #6b7a8f;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── form fields (new design) ── */
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 4px;
+        }
+
+        .flex-column>label {
+            color: #151717;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .flex-column>label .text-danger {
+            color: #dc3545;
+        }
+
+        .inputForm {
+            border: 1.5px solid #ecedec;
+            border-radius: 12px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            transition: 0.2s ease-in-out;
+            background: #fafbfc;
+            margin-bottom: 4px;
+        }
+
+        .inputForm:focus-within {
+            border-color: #2d79f3;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(45, 121, 243, 0.08);
+        }
+
+        .inputForm svg {
+            flex-shrink: 0;
+            opacity: 0.6;
+        }
+
+        .inputForm .input {
+            margin-left: 12px;
+            border: none;
+            background: transparent;
+            width: 100%;
+            height: 100%;
+            font-size: 0.95rem;
+            color: #1a2634;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .inputForm .input::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+            font-family: inherit;
+        }
+
+        /* ── terms checkbox (custom, matches new style) ── */
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0 6px;
+        }
+
+        .terms-row .form-check-input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            border: 1.8px solid #d0d7e2;
+            border-radius: 5px;
+            background: #fafbfc;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+
+        .terms-row .form-check-input:checked {
+            background-color: #2d79f3;
+            border-color: #2d79f3;
+        }
+
+        .terms-row .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(45, 121, 243, 0.2);
+        }
+
+        .terms-row .form-check-label {
+            font-size: 0.92rem;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        .terms-row .form-check-label .text-danger {
+            color: #dc3545;
+        }
+
+        .invalid-feedback-custom {
+            color: #dc3545;
+            font-size: 0.82rem;
+            margin-top: 2px;
+            display: none;
+        }
+
+        .was-validated .inputForm:invalid,
+        .was-validated .inputForm:invalid .input {
+            border-color: #dc3545;
+        }
+
+        .was-validated .inputForm:invalid {
+            border-color: #dc3545;
+            background: #fff6f6;
+        }
+
+        .was-validated .terms-row .form-check-input:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .invalid-feedback-custom {
+            display: block;
+        }
+
+        .was-validated .inputForm:invalid~.invalid-feedback-custom {
+            display: block;
+        }
+
+        .was-validated .terms-row .form-check-input:invalid~.invalid-feedback-custom {
+            display: block;
+        }
+
+        /* ── submit button ── */
+        .button-submit {
+            margin: 20px 0 4px;
+            background: #0b1a2e;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            height: 52px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s ease;
+            letter-spacing: 0.3px;
+            font-family: inherit;
+        }
+
+        .button-submit:hover {
+            background: #1c314a;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(11, 26, 46, 0.15);
+        }
+
+        .button-submit:active {
+            transform: translateY(0);
+        }
+
+        /* ── cancel link (as a button) ── */
+        .cancel-link {
+            display: inline-block;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #6b7a8f;
+            text-decoration: none;
+            padding: 0.6rem 0;
+            border-radius: 10px;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 6px;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .cancel-link:hover {
+            color: #0b1a2e;
+            background: #f0f4f9;
+            border-color: #e2e8f0;
+        }
+
+        /* ── footer ── */
+        .site-footer {
+            text-align: center;
+            padding: 1.8rem 1rem 1rem;
+            color: #7a8a9e;
+            font-size: 0.85rem;
+            width: 100%;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            margin-top: 2rem;
+        }
+
+        /* ── responsive tweaks ── */
+        @media (max-width: 520px) {
+            .form-card {
+                padding: 1.5rem 1.2rem 1.8rem;
+                border-radius: 20px;
+            }
+
+            .form-card .card-header-custom {
+                font-size: 1.3rem;
+            }
+
+            .inputForm {
+                height: 46px;
+                padding: 0 12px;
+            }
+
+            .button-submit {
+                height: 46px;
+                font-size: 0.95rem;
+            }
+
+            .main-container {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-container {
+                padding: 4.5rem 0.75rem 1.5rem;
+            }
+        }
+
+        /* ── success modal overlay ── */
+        .success-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 26, 46, 0.65);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1.5rem;
+        }
+
+        .success-modal-box {
+            background: #fff;
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 20, 40, 0.18);
+            animation: modalPop .35s cubic-bezier(.34,1.56,.64,1) forwards;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+
+        .success-modal-box h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #0b1a2e;
+            margin-bottom: 0.6rem;
+        }
+
+        .success-modal-box p {
+            color: #6b7a8f;
+            font-size: 0.95rem;
+            margin-bottom: 1.6rem;
+            line-height: 1.55;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.82); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .success-modal-box {
+                padding: 2rem 1.4rem;
+                border-radius: 18px;
+            }
+            .success-modal-box h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Navbar (matches index.html) ─── -->
+    <div class="ch-nav-wrapper" id="navWrapper">
+        <nav class="ch-navbar navbar navbar-expand-lg">
+            <div class="d-flex align-items-center justify-content-between w-100 position-relative">
+
+                <!-- Brand -->
+                <a class="ch-brand" href="index.html">
+                    Cit-E Cycling
+                </a>
+
+                <!-- Mobile toggler -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#chNavCollapse"
+                    aria-controls="chNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="collapse navbar-collapse ch-navbar-collapse" id="chNavCollapse">
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between w-100 gap-3 gap-lg-0">
+
+                        <div class="ch-nav-links order-lg-2 mx-lg-auto">
+                        </div>
+
+                        <div class="ch-nav-actions order-lg-3">
+                            <a href="register_form.html" style="text-decoration:none;">
+                                <div
+                                  aria-label="User Register Button"
+                                  tabindex="0"
+                                  role="button"
+                                  class="user-profile user-profile--register"
+                                >
+                                  <div class="user-profile-inner">
+                                    <svg
+                                      aria-hidden="true"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                    <p>Register</p>
+                                  </div>
+                                </div>
+                            </a>
+                            <a href="admin_login.html" style="text-decoration:none;">
+                                <div
+                                  aria-label="User Login Button"
+                                  tabindex="0"
+                                  role="button"
+                                  class="user-profile"
+                                >
+                                  <div class="user-profile-inner">
+                                    <svg
+                                      aria-hidden="true"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <g data-name="Layer 2" id="Layer_2">
+                                        <path
+                                          d="m15.626 11.769a6 6 0 1 0 -7.252 0 9.008 9.008 0 0 0 -5.374 8.231 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 9.008 9.008 0 0 0 -5.374-8.231zm-7.626-4.769a4 4 0 1 1 4 4 4 4 0 0 1 -4-4zm10 14h-12a1 1 0 0 1 -1-1 7 7 0 0 1 14 0 1 1 0 0 1 -1 1z"
+                                        ></path>
+                                      </g>
+                                    </svg>
+                                    <p>Log In</p>
+                                  </div>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </div>
+
+    <!-- ─── Main ─── -->
+    <div class="main-container">
+        <div class="form-card fade-in-up">
+
+            <!-- header -->
+            <div class="card-header-custom">
+                <span class="icon">📝</span> Register Your Interest
+            </div>
+            <p class="sub-text">Fill out the form below to be notified about future Cit-E Cycling events in your area.
+            </p>
+
+            <!-- ─── FORM ─── -->
+            <form id="registerForm" action="register.php" method="POST" novalidate>
+
+                <!-- First Name -->
+                <div class="flex-column">
+                    <label>First Name <span class="text-danger">*</span></label>
+                </div>
+                <div class="inputForm">
+                    <svg height="22" viewBox="0 -9 32 32" width="22" xmlns="http://www.w3.org/2000/svg">
+                        <g id="Layer_3" data-name="Layer 3">
+                            <path
+                                d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z" />
+                        </g>
+                    </svg>
+                    <input type="text" class="input" id="firstname" name="firstname" placeholder="Enter your first name"
+                        required minlength="2" maxlength="50" />
+                </div>
+                <div class="invalid-feedback-custom">Please enter your first name (at least 2 characters).</div>
+
+                <!-- Last Name -->
+                <div class="flex-column" style="margin-top: 8px;">
+                    <label>Surname <span class="text-danger">*</span></label>
+                </div>
+                <div class="inputForm">
+                    <svg height="22" viewBox="0 -9 32 32" width="22" xmlns="http://www.w3.org/2000/svg">
+                        <g id="Layer_3" data-name="Layer 3">
+                            <path
+                                d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z" />
+                        </g>
+                    </svg>
+                    <input type="text" class="input" id="surname" name="surname" placeholder="Enter your surname"
+                        required minlength="2" maxlength="50" />
+                </div>
+                <div class="invalid-feedback-custom">Please enter your surname (at least 2 characters).</div>
+
+                <!-- Email -->
+                <div class="flex-column" style="margin-top: 8px;">
+                    <label>Email Address <span class="text-danger">*</span></label>
+                </div>
+                <div class="inputForm">
+                    <svg height="20" viewBox="0 0 32 32" width="20" xmlns="http://www.w3.org/2000/svg">
+                        <g id="Layer_3" data-name="Layer 3">
+                            <path
+                                d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z" />
+                        </g>
+                    </svg>
+                    <input type="email" class="input" id="email" name="email" placeholder="you@example.com" required
+                        maxlength="100" />
+                </div>
+                <div class="invalid-feedback-custom">Please enter a valid email address.</div>
+
+                <!-- Terms & Conditions -->
+                <div class="terms-row">
+                    <input type="checkbox" class="form-check-input" id="terms" name="terms" value="yes" required />
+                    <label class="form-check-label" for="terms">
+                        I accept the terms and conditions <span class="text-danger">*</span>
+                    </label>
+                </div>
+                <div class="invalid-feedback-custom" style="margin-top: -2px;">You must accept the terms and conditions.
+                </div>
+
+                <!-- Submit + Cancel -->
+                <button type="submit" class="button-submit">Register Interest</button>
+                <a href="index.html" class="cancel-link">Back to Home</a>
+
+            </form>
+            <!-- ─── END FORM ─── -->
+
+        </div>
+    </div><!-- end .main-container -->
+
+    <!-- ─── Success Modal ─── -->
+    <div id="successModal" class="success-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle" style="display:none;">
+        <div class="success-modal-box">
+            <div class="success-icon">✅</div>
+            <h2 id="successTitle">Registration Received!</h2>
+            <p>Thanks for registering your interest in Cit-E Cycling. We’ll be in touch soon with event details.</p>
+            <a href="index.html" class="button-submit" style="display:block;text-align:center;text-decoration:none;line-height:52px;">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- ─── Footer ─── -->
+    <footer class="ch-footer">
+        <div class="container">
+            <span id="ch-year">2026</span> Cit-E Cycling. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ─── Bootstrap JS ─── -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ─── Navbar scroll + footer year (matches index.html) ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* Navbar scroll state */
+            var navWrapper = document.getElementById('navWrapper');
+            var ticking = false;
+            function updateNavbar() {
+                if (window.scrollY > 30) {
+                    navWrapper.classList.add('scrolled');
+                } else {
+                    navWrapper.classList.remove('scrolled');
+                }
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateNavbar);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            /* Auto-close mobile menu after tapping a link */
+            var navCollapseEl = document.getElementById('chNavCollapse');
+            if (navCollapseEl) {
+                navCollapseEl.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        if (navCollapseEl.classList.contains('show') && window.bootstrap) {
+                            window.bootstrap.Collapse.getOrCreateInstance(navCollapseEl).hide();
+                        }
+                    });
+                });
+            }
+
+        })();
+    </script>
+
+    <!-- ─── Client-side validation + fetch submit ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var form = document.getElementById('registerForm');
+            var submitBtn = form.querySelector('.button-submit');
+
+            /* ── Field state helpers ── */
+            function setFieldState(input, valid) {
+                var wrapper  = input.closest('.inputForm');
+                var feedback = wrapper ? wrapper.nextElementSibling : null;
+                if (wrapper) {
+                    wrapper.style.borderColor = valid ? '' : '#dc3545';
+                    wrapper.style.background  = valid ? '' : '#fff6f6';
+                }
+                if (feedback && feedback.classList.contains('invalid-feedback-custom')) {
+                    feedback.style.display = valid ? 'none' : 'block';
+                }
+            }
+
+            function setTermsState(valid) {
+                var cb       = document.getElementById('terms');
+                var feedback = cb ? cb.closest('.terms-row').nextElementSibling : null;
+                if (cb) cb.style.outlineColor = valid ? '' : '#dc3545';
+                if (feedback && feedback.classList.contains('invalid-feedback-custom')) {
+                    feedback.style.display = valid ? 'none' : 'block';
+                }
+            }
+
+            function validateAll() {
+                var valid = true;
+                form.querySelectorAll('input.input, input[required]').forEach(function (input) {
+                    var ok = input.checkValidity();
+                    setFieldState(input, ok);
+                    if (!ok) valid = false;
+                });
+                var terms = document.getElementById('terms');
+                if (terms) {
+                    var termsOk = terms.checked;
+                    setTermsState(termsOk);
+                    if (!termsOk) valid = false;
+                }
+                return valid;
+            }
+
+            function clearErrors() {
+                form.querySelectorAll('.inputForm').forEach(function (w) {
+                    w.style.borderColor = '';
+                    w.style.background  = '';
+                });
+                form.querySelectorAll('.invalid-feedback-custom').forEach(function (el) {
+                    el.style.display = 'none';
+                });
+            }
+
+            /* ── Submit: validate then POST to register.php via fetch ── */
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (!validateAll()) return;   /* stop if client-side errors */
+
+                /* Disable button while sending */
+                submitBtn.disabled    = true;
+                submitBtn.textContent = 'Registering…';
+
+                var formData = new FormData(form);
+
+                fetch('register.php', {
+                    method: 'POST',
+                    body:   formData
+                })
+                .then(function (response) {
+                    /* register.php returns HTML, not JSON — check the URL didn’t redirect */
+                    if (response.ok) {
+                        /* Success — show modal, reset form */
+                        document.getElementById('successModal').style.display = 'flex';
+                        form.reset();
+                        clearErrors();
+                    } else {
+                        alert('Server error (' + response.status + '). Please try again.');
+                    }
+                })
+                .catch(function () {
+                    alert('Network error — make sure XAMPP is running and the project is inside htdocs.');
+                })
+                .finally(function () {
+                    submitBtn.disabled    = false;
+                    submitBtn.textContent = 'Register Interest';
+                });
+
+            }, false);
+
+            /* ── Live validation ── */
+            form.querySelectorAll('input').forEach(function (input) {
+                input.addEventListener('input', function () { setFieldState(input, input.checkValidity()); });
+            });
+            var terms = document.getElementById('terms');
+            if (terms) {
+                terms.addEventListener('change', function () { setTermsState(terms.checked); });
+            }
+
+        })();
+    </script>
+
+</body>
+
+</html>
